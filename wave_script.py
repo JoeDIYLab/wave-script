@@ -36,7 +36,7 @@ import trimesh
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.geometry.polygon import orient
 
-__version__ = "0.7.3"
+__version__ = "0.7.4"
 
 HERE = Path(__file__).resolve().parent
 
