@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 HERE = Path(__file__).resolve().parent
 SETTINGS_FILE = HERE / "wave_studio_settings.json"
@@ -951,6 +951,19 @@ class WaveStudio(tk.Tk):
         if final and not self.output.get():
             messagebox.showwarning("Save as", "Choose where to save the print file.")
             return False
+        if final and self.printer.get() == "bambu" and self.template.get():
+            try:
+                same = Path(self.output.get()).resolve() == Path(self.template.get()).resolve()
+            except OSError:
+                same = False
+            if same:
+                messagebox.showwarning(
+                    "Save as",
+                    "'Save as' is the same file as your Bambu template, so the template would be "
+                    "overwritten.\n\nThe template only supplies the printer setup; Wave Studio "
+                    "writes a NEW file with the wave in it. Choose a different name, for example "
+                    "model_wave.gcode.3mf.")
+                return False
         # catch the most common mistake before running
         if self.mode.get() == "weave":
             gap, strand = self.sliders["gap"].value, self.sliders["strand"].value
